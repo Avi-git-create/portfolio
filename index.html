@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avinash Sahoo | Portfolio</title>
+    <style>
+        /* CSS Variables for easy theming */
+        :root {
+            --sidebar-bg: #1a1a1a;
+            --sidebar-text: #f5f5f5;
+            --main-bg: #ffffff;
+            --text-main: #333333;
+            --accent-color: #007bff;
+            --border-color: #eaeaea;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background-color: var(--main-bg);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: 250px;
+            background-color: var(--sidebar-bg);
+            color: var(--sidebar-text);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .sidebar h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .sidebar p {
+            font-size: 0.9rem;
+            color: #aaa;
+            margin-bottom: 2rem;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .nav-menu li a {
+            color: var(--sidebar-text);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            cursor: pointer;
+            padding: 0.5rem 0;
+            display: block;
+            border-left: 3px solid transparent;
+            padding-left: 10px;
+        }
+
+        .nav-menu li a:hover, 
+        .nav-menu li a.active {
+            color: var(--accent-color);
+            border-left: 3px solid var(--accent-color);
+        }
+
+        /* Main Content Styling */
+        .main-content {
+            margin-left: 250px;
+            padding: 4rem;
+            width: calc(100% - 250px);
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        /* Project Cards */
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .project-card {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            background: #fff;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+        }
+
+        .project-card h3 {
+            color: var(--accent-color);
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-card .tech-stack {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .project-card ul {
+            margin-left: 1.2rem;
+            color: #444;
+        }
+
+        .project-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: relative; padding: 1.5rem; }
+            .main-content { margin-left: 0; width: 100%; padding: 2rem; }
+            .nav-menu { flex-direction: row; justify-content: space-between; }
+            .nav-menu li a { border-left: none; border-bottom: 3px solid transparent; padding: 0.5rem; }
+            .nav-menu li a.active { border-left: none; border-bottom: 3px solid var(--accent-color); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <h1>Avinash Sahoo</h1>
+        <p>Science Student & Developer</p>
+        <ul class="nav-menu">
+            <li><a class="nav-link active" onclick="switchPage('about')">About Me</a></li>
+            <li><a class="nav-link" onclick="switchPage('projects')">Portfolio</a></li>
+            <li><a class="nav-link" onclick="switchPage('contact')">Contact</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        
+        <!-- About Me Section -->
+        <section id="about" class="page-section active">
+            <h2>About Me</h2>
+            <p>Hello! I am a science student with a solid academic foundation and a strong focus on programming and artificial intelligence. I am deeply interested in how modern technology can be practically applied to solve problems and streamline complex information.</p>
+            <br>
+            <p>Rather than just studying theory, I enjoy diving into the practical applications of generative AI and data analytics. My goal is to bring my technical expertise, analytical mindset, and fast-learning capabilities to an innovative internship program where I can actively support real-world projects and grow my industry experience.</p>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="page-section">
+            <h2>Technical Portfolio</h2>
+            <div class="project-grid">
+
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <h3>AI-Assisted Educational Chatbot</h3>
+                    <div class="tech-stack">Gemma 3:4B • Streamlit • Python • Prompt Engineering</div>
+                    <ul>
+                        <li>Spearheaded an independent exploration into Generative AI to accelerate self-guided learning.</li>
+                        <li>Built an interactive web interface using Streamlit powered by the lightweight Gemma 3:4B open model.</li>
+                        <li>Engineered a flexible document querying pipeline capable of processing raw, unstructured PDFs into a searchable knowledge base.</li>
+                        <li>Transformed static documents into an interactive Q&A assistant, enabling rapid information extraction, automated summarization, and contextual reasoning over complex files.</li>
+                    </ul>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <h3>HKO Weather Data Visualization</h3>
+                    <div class="tech-stack">Python • Pandas • Matplotlib</div>
+                    <ul>
+                        <li>Contributed as a developer to a 2-month university demonstration project at HKUST.</li>
+                        <li>Processed and analyzed historical CSV datasets from the Hong Kong Observatory dating back to 1884.</li>
+                        <li>Leveraged Pandas for robust data analysis and Matplotlib to generate visual insights.</li>
+                        <li>Created comprehensive graphs charting daily, monthly, and annual averages for ambient temperatures and rainfall amounts.</li>
+                    </ul>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <h3>COVID-19 Predictive Health Model</h3>
+                    <div class="tech-stack">XLMiner • Machine Learning • Applied Statistics</div>
+                    <ul>
+                        <li>Engineered a machine learning predictive model utilizing XLMiner to assess infection risks.</li>
+                        <li>Implemented and compared multiple algorithms, including Nearest Neighbor, Naïve Bayes, and Decision Tree Classifiers.</li>
+                        <li>Trained the algorithms on over 3,000 health records and evaluated the model's accuracy using a test dataset of 2,006 records.</li>
+                        <li>Analyzed input features such as fever and breathing difficulties to predict positive or negative infection outcomes.</li>
+                    </ul>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card">
+                    <h3>Swiss Tournament Management System</h3>
+                    <div class="tech-stack">Python • MySQL • Full-Stack Development</div>
+                    <ul>
+                        <li>Developed a full-featured tournament management system over a 3-month ICT college project.</li>
+                        <li>Engineered the complete backend architecture and designed the user interface using Python and MySQL.</li>
+                        <li>Integrated comprehensive modules including Tournament Configuration, Player Registration, Swiss Pairing logic, and dynamic Scoring updates.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="page-section">
+            <h2>Get In Touch</h2>
+            <p>I am currently seeking innovative teammates and hackathon collaborators to build impact-driven AI prototypes together.</p>
+            <br>
+            <p class="contact-info">
+                <strong>Email:</strong> <a href="mailto:sahooavinash3@gmail.com">sahooavinash3@gmail.com</a>
+            </p>
+        </section>
+
+    </main>
+
+    <!-- JavaScript for Page Switching -->
+    <script>
+        function switchPage(pageId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remove active class from all links
+            const links = document.querySelectorAll('.nav-link');
+            links.forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Show target section and highlight link
+            document.getElementById(pageId).classList.add('active');
+            
+            // Find the clicked link and add active class (simple implementation)
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
